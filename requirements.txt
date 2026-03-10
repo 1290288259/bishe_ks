@@ -1,0 +1,14 @@
+Flask
+Flask-SQLAlchemy
+Flask-Cors
+Flask-JWT-Extended
+PyMySQL
+phe
+python-dotenv
+Werkzeug
+gunicorn
+cryptography
+pandas
+numpy
+matplotlib
+scikit-learn
