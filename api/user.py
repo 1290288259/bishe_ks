@@ -1,140 +1,14 @@
 from flask import Blueprint, jsonify, request
-from werkzeug.security import generate_password_hash, check_password_hash
-from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
+from werkzeug.security import generate_password_hash
+from flask_jwt_extended import jwt_required, get_jwt_identity
 from models import db, User, Hospital, Doctor, KeyPair
 from service.Paillier import paillier_service
 
-api_bp = Blueprint('api', __name__)
-
-@api_bp.route('/test', methods=['GET'])
-def test():
-    return jsonify({'status': 'ok', 'message': 'API is working'})
-
-# --- 用户认证相关接口 ---
-
-@api_bp.route('/auth/register', methods=['POST'])
-def register():
-    """
-    用户注册接口
-    参数: username, password, role, [name, address, phone, level, department, title, hospital_id]
-    注意: 医院注册时会自动生成密钥
-    """
-    data = request.get_json()
-    
-    username = data.get('username')
-    password = data.get('password')
-    role = data.get('role')
-    
-    if not username or not password or not role:
-        return jsonify({'error': 'Missing required fields'}), 400
-        
-    if User.query.filter_by(username=username).first():
-        return jsonify({'error': 'User already exists'}), 400
-        
-    hashed_password = generate_password_hash(password)
-    
-    new_user = User(
-        username=username,
-        password=hashed_password,
-        role=role
-    )
-    
-    try:
-        db.session.add(new_user)
-        db.session.flush() # 获取 user.id
-
-        if role == 'hospital':
-            # 创建医院信息
-            if not data.get('name'):
-                raise ValueError("Hospital name is required")
-                
-            new_hospital = Hospital(
-                user_id=new_user.id,
-                name=data.get('name'),
-                address=data.get('address'),
-                phone=data.get('phone'),
-                level=data.get('level')
-            )
-            db.session.add(new_hospital)
-            db.session.flush() # 获取 hospital.id
-            
-            # 自动生成密钥
-            public_key, private_key = paillier_service.generate_keys()
-            new_key_pair = KeyPair(
-                hospital_id=new_hospital.id,
-                public_key=paillier_service.serialize_public_key(public_key),
-                private_key=paillier_service.serialize_private_key(private_key, public_key),
-                is_active=True
-            )
-            db.session.add(new_key_pair)
-            
-        elif role == 'doctor':
-            # 创建医生信息
-            if not data.get('hospital_id'):
-                raise ValueError("Doctor must belong to a hospital")
-                
-            new_doctor = Doctor(
-                user_id=new_user.id,
-                hospital_id=data.get('hospital_id'),
-                name=data.get('name') or username,
-                department=data.get('department'),
-                title=data.get('title'),
-                phone=data.get('phone')
-            )
-            db.session.add(new_doctor)
-            
-        elif role == 'admin':
-            # 管理员不需要额外 profile
-            pass
-            
-        db.session.commit()
-        return jsonify({'message': 'User created successfully', 'user': new_user.to_dict()}), 201
-        
-    except Exception as e:
-        db.session.rollback()
-        return jsonify({'error': str(e)}), 500
-
-@api_bp.route('/auth/login', methods=['POST'])
-def login():
-    """
-    用户登录接口
-    """
-    data = request.get_json()
-    
-    username = data.get('username')
-    password = data.get('password')
-    
-    if not username or not password:
-        return jsonify({'error': 'Missing username or password'}), 400
-        
-    user = User.query.filter_by(username=username).first()
-    
-    if not user or not check_password_hash(user.password, password):
-        return jsonify({'error': 'Invalid username or password'}), 401
-        
-    # identity 必须是字符串
-    access_token = create_access_token(identity=str(user.id), additional_claims={'role': user.role, 'username': user.username})
-    
-    return jsonify({
-        'message': 'Login successful',
-        'access_token': access_token,
-        'user': user.to_dict()
-    }), 200
-
-@api_bp.route('/auth/me', methods=['GET'])
-@jwt_required()
-def get_current_user():
-    current_user_id = get_jwt_identity()
-    user = User.query.get(current_user_id)
-    
-    if not user:
-        return jsonify({'error': 'User not found'}), 404
-        
-    return jsonify(user.to_dict()), 200
+user_bp = Blueprint('user', __name__)
 
 # --- 管理员接口 ---
 
-@api_bp.route('/admin/hospitals', methods=['GET'])
+@user_bp.route('/admin/hospitals', methods=['GET'])
 @jwt_required()
 def get_hospitals():
     """
@@ -159,16 +33,12 @@ def get_hospitals():
         
     return jsonify(result), 200
 
-@api_bp.route('/admin/hospitals', methods=['POST'])
+@user_bp.route('/admin/hospitals', methods=['POST'])
 @jwt_required()
 def create_hospital():
     """
     管理员创建医院
     """
-    # 复用 register 逻辑，或者单独写
-    # 这里为了简单，直接复用 register 逻辑，但要包装 request
-    # 由于 register 依赖 request.get_json()，这里直接调用逻辑比较麻烦
-    # 所以单独实现
     current_user_id = get_jwt_identity()
     current_user = User.query.get(current_user_id)
     
@@ -179,8 +49,6 @@ def create_hospital():
     # 构造注册数据
     data['role'] = 'hospital'
     
-    # ... (代码重复，实际项目中应该提取 service 层)
-    # 这里为了快速实现，简化处理
     username = data.get('username')
     password = data.get('password')
     
@@ -218,7 +86,7 @@ def create_hospital():
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
-@api_bp.route('/admin/hospitals/<int:hospital_id>', methods=['PUT'])
+@user_bp.route('/admin/hospitals/<int:hospital_id>', methods=['PUT'])
 @jwt_required()
 def update_hospital(hospital_id):
     """
@@ -263,7 +131,7 @@ def update_hospital(hospital_id):
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
-@api_bp.route('/admin/hospitals/<int:hospital_id>', methods=['DELETE'])
+@user_bp.route('/admin/hospitals/<int:hospital_id>', methods=['DELETE'])
 @jwt_required()
 def delete_hospital(hospital_id):
     """
@@ -288,7 +156,7 @@ def delete_hospital(hospital_id):
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
-@api_bp.route('/admin/hospitals/<int:hospital_id>/keys', methods=['POST'])
+@user_bp.route('/admin/hospitals/<int:hospital_id>/keys', methods=['POST'])
 @jwt_required()
 def regenerate_keys(hospital_id):
     """
@@ -325,7 +193,7 @@ def regenerate_keys(hospital_id):
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
-@api_bp.route('/admin/doctors', methods=['GET'])
+@user_bp.route('/admin/doctors', methods=['GET'])
 @jwt_required()
 def get_all_doctors():
     """
@@ -352,7 +220,7 @@ def get_all_doctors():
         result.append(d_data)
     return jsonify(result), 200
 
-@api_bp.route('/admin/doctors', methods=['POST'])
+@user_bp.route('/admin/doctors', methods=['POST'])
 @jwt_required()
 def create_doctor():
     """
@@ -395,7 +263,7 @@ def create_doctor():
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
-@api_bp.route('/admin/doctors/<int:doctor_id>', methods=['PUT'])
+@user_bp.route('/admin/doctors/<int:doctor_id>', methods=['PUT'])
 @jwt_required()
 def update_doctor(doctor_id):
     """
@@ -442,7 +310,7 @@ def update_doctor(doctor_id):
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
-@api_bp.route('/admin/doctors/<int:doctor_id>', methods=['DELETE'])
+@user_bp.route('/admin/doctors/<int:doctor_id>', methods=['DELETE'])
 @jwt_required()
 def delete_doctor(doctor_id):
     """
@@ -468,7 +336,7 @@ def delete_doctor(doctor_id):
 
 # --- 医院接口 ---
 
-@api_bp.route('/hospital/users', methods=['GET'])
+@user_bp.route('/hospital/users', methods=['GET'])
 @jwt_required()
 def get_hospital_doctors():
     """
@@ -486,7 +354,7 @@ def get_hospital_doctors():
     doctors = Doctor.query.filter_by(hospital_id=current_user.hospital_profile.id).all()
     return jsonify([d.to_dict() for d in doctors]), 200
 
-@api_bp.route('/hospital/users', methods=['POST'])
+@user_bp.route('/hospital/users', methods=['POST'])
 @jwt_required()
 def create_hospital_doctor():
     """
@@ -528,7 +396,7 @@ def create_hospital_doctor():
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
 
-@api_bp.route('/hospital/users/<int:doctor_id>', methods=['DELETE'])
+@user_bp.route('/hospital/users/<int:doctor_id>', methods=['DELETE'])
 @jwt_required()
 def delete_hospital_doctor(doctor_id):
     current_user_id = get_jwt_identity()

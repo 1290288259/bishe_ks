@@ -11,6 +11,7 @@ load_dotenv()
 
 # 初始化 Flask 应用
 app = Flask(__name__)
+app.url_map.strict_slashes = False
 CORS(app) # 允许跨域
 
 # 数据库连接参数
@@ -22,6 +23,10 @@ DB_NAME = os.getenv('DB_NAME', 'bishe_ks')
 # 数据库配置
 app.config['SQLALCHEMY_DATABASE_URI'] = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}/{DB_NAME}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
+    'pool_pre_ping': True,
+    'pool_recycle': 3600,
+}
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev_secret_key')
 app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'jwt_secret_key')  # Change this!
 
@@ -52,7 +57,7 @@ def log_request_info():
         print(f"Body: {request.get_data()}")
 
 # 注册蓝图
-from api.routes import api_bp
+from api import api_bp
 app.register_blueprint(api_bp, url_prefix='/api')
 
 @app.route('/')
@@ -83,4 +88,5 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'init':
         init_db()
     else:
-        app.run(debug=True, host='0.0.0.0', port=5000)
+        print("Starting Flask server on port 5000...")
+        app.run(debug=True, host='0.0.0.0', port=5000, use_reloader=False)

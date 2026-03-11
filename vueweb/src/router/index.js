@@ -52,10 +52,10 @@ const routes = [
         meta: { role: 'hospital', title: '用户管理' }
       },
       {
-        path: 'doctor',
-        name: 'Doctor',
-        component: () => import('../views/Doctor.vue'),
-        meta: { role: ['doctor', 'hospital'], title: '数据管理' }
+        path: 'data',
+        name: 'DataManagement',
+        component: () => import('../views/DataManagement.vue'),
+        meta: { role: ['admin', 'hospital', 'doctor'], title: '数据管理' }
       },
       {
         path: 'doctor/upload',

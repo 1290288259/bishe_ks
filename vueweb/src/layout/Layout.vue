@@ -43,15 +43,9 @@
         </el-menu-item>
         
         <!-- 医生/管理员/医院可见 -->
-        <el-menu-item index="/doctor" v-if="['admin', 'doctor', 'hospital'].includes(userRole)">
+        <el-menu-item index="/data" v-if="['admin', 'doctor', 'hospital'].includes(userRole)">
           <el-icon><DataLine /></el-icon>
           <span>数据管理</span>
-        </el-menu-item>
-
-        <!-- 医生可见 - 数据上传 -->
-        <el-menu-item index="/doctor/upload" v-if="userRole === 'doctor'">
-          <el-icon><Upload /></el-icon>
-          <span>数据上传</span>
         </el-menu-item>
 
         <!-- 统计分析 -->
@@ -127,7 +121,7 @@ import { useUserStore } from '../store/user'
 import { 
   Monitor, HomeFilled, User, OfficeBuilding, 
   DataLine, PieChart, TrendCharts, Setting,
-  CircleCheckFilled, ArrowDown, Upload, Odometer
+  CircleCheckFilled, ArrowDown, Odometer
 } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 

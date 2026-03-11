@@ -92,34 +92,50 @@ class Doctor(db.Model):
 class EncryptedData(db.Model):
     """
     加密医疗数据表
-    存储加密后的年龄和指标数据
+    对应数据库中的 encrypt_shuju 表
     """
-    __tablename__ = 'encrypted_data'
-    id = db.Column(db.Integer, primary_key=True)
+    __tablename__ = 'encrypt_shuju'
+    id = db.Column(db.BigInteger, primary_key=True)
     
-    # 数据归属
-    doctor_id = db.Column(db.Integer, db.ForeignKey('doctor.id'), nullable=False)
-    # 冗余存储 hospital_id 方便查询，或者通过 doctor 关联查询
-    hospital_id = db.Column(db.Integer, db.ForeignKey('hospital.id'), nullable=False) 
+    # 业务字段 (密文 TEXT)
+    cirrhosis = db.Column(db.Text)
+    age = db.Column(db.Text)
+    sex = db.Column(db.Text)
+    cholesterol = db.Column(db.Text)
+    triglyceride = db.Column(db.Text)
+    HDL = db.Column(db.Text)
+    LDL = db.Column(db.Text)
+    PathDiagNum = db.Column(db.Text)
+    BMI = db.Column(db.Text)
+    ALT = db.Column(db.Text)
+    AST = db.Column(db.Text)
+    glucose = db.Column(db.Text)
     
-    # 加密数据 (存储为字符串形式的大整数)
-    age_enc = db.Column(db.Text, nullable=False)      # 加密后的年龄
-    indicator_enc = db.Column(db.Text, nullable=False) # 加密后的健康指标
-    
-    # 备注或描述
-    description = db.Column(db.String(200))
-    
+    # 归属字段
+    group_id = db.Column(db.Integer) # 对应 hospital_id
+    doctor_id = db.Column(db.Integer, db.ForeignKey('doctor.id'), nullable=True) # 对应医生 ID，可为空
+    key_id = db.Column(db.Integer, db.ForeignKey('key_pair.id'), nullable=True) # 对应加密使用的密钥 ID
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     def to_dict(self):
         return {
             'id': self.id,
+            'group_id': self.group_id,
             'doctor_id': self.doctor_id,
-            'hospital_id': self.hospital_id,
-            'age_enc': self.age_enc, 
-            'indicator_enc': self.indicator_enc,
-            'description': self.description,
-            'created_at': self.created_at.strftime('%Y-%m-%d %H:%M:%S')
+            'key_id': self.key_id,
+            'cirrhosis': self.cirrhosis,
+            'age': self.age,
+            'sex': self.sex,
+            'cholesterol': self.cholesterol,
+            'triglyceride': self.triglyceride,
+            'HDL': self.HDL,
+            'LDL': self.LDL,
+            'PathDiagNum': self.PathDiagNum,
+            'BMI': self.BMI,
+            'ALT': self.ALT,
+            'AST': self.AST,
+            'glucose': self.glucose,
+            'created_at': self.created_at.strftime('%Y-%m-%d %H:%M:%S') if self.created_at else None
         }
 
 class KeyPair(db.Model):
