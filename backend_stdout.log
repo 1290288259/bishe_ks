@@ -1,0 +1,570 @@
+Starting Flask server on port 5000...
+ * Serving Flask app 'app'
+ * Debug mode: on
+Headers: User-Agent: Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.22621.1778
+Content-Type: application/json
+Host: 127.0.0.1:5000
+Content-Length: 59
+Expect: 100-continue
+Connection: Keep-Alive
+
+
+Body: b'{\r\n    "password":  "123456",\r\n    "username":  "000000"\r\n}'
+Headers: User-Agent: Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.22621.1778
+Content-Type: application/json
+Host: 127.0.0.1:5000
+Content-Length: 59
+Expect: 100-continue
+Connection: Keep-Alive
+
+
+Body: b'{\r\n    "password":  "123456",\r\n    "username":  "000000"\r\n}'
+Headers: Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDYyNCwianRpIjoiZDI1NjRlZTctZmMyNC00MjE5LThhNzgtZjRmNTVmZTAyZmUyIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2MjQsImNzcmYiOiJhNTcwMWIwNy0wNDQ4LTQ5ZGQtYTlkMS04ZTMyMzRhN2NlMzYiLCJleHAiOjE3NzMyMzE1MjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.x_4BCinWIVTmaOuLYBmIHOlNGzI1R2A9V8BCJD-llU0
+User-Agent: Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.22621.1778
+Content-Type: application/json
+Host: 127.0.0.1:5000
+Content-Length: 27
+Expect: 100-continue
+
+
+Body: b'{\r\n    "hospital_id":  1\r\n}'
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [------------------------]   1% 统计任务已启动
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [------------------------]   3% 正在准备医院 第一医院 (1/1)
+Headers: Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDYyNCwianRpIjoiODRhY2Y2NGYtMTYzYi00ODg3LWI2ZDEtNDA5NDk3YjU3Yjk2IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2MjQsImNzcmYiOiJhYjM5OTA1Mi1kZDA0LTRkZmMtOThkYy0xNGZhZGExMmQ0YjQiLCJleHAiOjE3NzMyMzE1MjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.qhNGgf-XVsZ5_tM433iqevb_YzgzOk6xafcc6ZUKJbc
+User-Agent: Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.22621.1778
+Content-Type: application/json
+Host: 127.0.0.1:5000
+Content-Length: 27
+Expect: 100-continue
+
+
+Body: b'{\r\n    "hospital_id":  1\r\n}'
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [------------------------]   1% 统计任务已启动
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [------------------------]   3% 正在准备医院 第一医院 (1/1)
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#-----------------------]   5% 正在解密 第一医院 的原始数据
+Headers: Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDYyNCwianRpIjoiODRhY2Y2NGYtMTYzYi00ODg3LWI2ZDEtNDA5NDk3YjU3Yjk2IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2MjQsImNzcmYiOiJhYjM5OTA1Mi1kZDA0LTRkZmMtOThkYy0xNGZhZGExMmQ0YjQiLCJleHAiOjE3NzMyMzE1MjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.qhNGgf-XVsZ5_tM433iqevb_YzgzOk6xafcc6ZUKJbc
+User-Agent: Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.22621.1778
+Host: 127.0.0.1:5000
+
+
+Body: b''
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#-----------------------]   6% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#-----------------------]   6% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#-----------------------]   7% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#-----------------------]   7% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#-----------------------]   8% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#-----------------------]   5% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [##----------------------]   9% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#-----------------------]   6% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [##----------------------]   9% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#-----------------------]   6% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [##----------------------]  10% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#-----------------------]   7% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [##----------------------]  10% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#-----------------------]   7% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [##----------------------]  11% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#-----------------------]   8% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [##----------------------]  11% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [##----------------------]   9% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [##----------------------]  12% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [##----------------------]   9% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [###---------------------]  13% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [##----------------------]  10% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [###---------------------]  13% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [##----------------------]  10% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [###---------------------]  14% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [##----------------------]  11% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [###---------------------]  14% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [##----------------------]  11% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [###---------------------]  15% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [##----------------------]  12% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [###---------------------]  16% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [###---------------------]  13% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [###---------------------]  16% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [###---------------------]  13% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [####--------------------]  17% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [###---------------------]  14% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [####--------------------]  17% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Content-Length: 41
+Sec-Ch-Ua-Platform: "Windows"
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Content-Type: application/json
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b'{"username":"000000","password":"123456"}'
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [###---------------------]  14% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [####--------------------]  18% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [###---------------------]  15% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [####--------------------]  18% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [###---------------------]  16% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [####--------------------]  19% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [###---------------------]  16% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [####--------------------]  20% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: authorization,content-type
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Content-Length: 17
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Content-Type: application/json
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b'{"hospital_id":1}'
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [####--------------------]  17% 正在解密 第一医院 的原始数据
+[statistics-job c5c44e81dcfb47f49897d99b7d7dc965] [------------------------]   1% 统计任务已启动
+[statistics-job c5c44e81dcfb47f49897d99b7d7dc965] [------------------------]   3% 正在准备医院 第一医院 (1/1)
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [####--------------------]  20% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [####--------------------]  17% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#####-------------------]  21% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [####--------------------]  18% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#####-------------------]  21% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [####--------------------]  18% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#####-------------------]  22% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [####--------------------]  19% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#####-------------------]  22% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [####--------------------]  20% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#####-------------------]  23% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [####--------------------]  20% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#####-------------------]  24% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#####-------------------]  21% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#####-------------------]  24% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#####-------------------]  21% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  25% 正在解密 第一医院 的原始数据
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Accept: */*
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: authorization
+Origin: http://127.0.0.1:8080
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-site
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+Headers: Host: 127.0.0.1:5000
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "Windows"
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3MzIzMDY2NCwianRpIjoiNzNkOWQwNGMtNmZlYy00MjA0LTk3OTItYTM0OTRjZGY2MDUzIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzMyMzA2NjQsImNzcmYiOiJmMmY1OThhNi0zYmE0LTQ3YzctOTJhMS1hODEzMDMyYzdmODgiLCJleHAiOjE3NzMyMzE1NjQsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiMDAwMDAwIn0.AC8KVeYikVy-e0FzZX_B5pYlAEuyFh9nIC2dVvQ4zfs
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0
+Accept: application/json, text/plain, */*
+Sec-Ch-Ua: "Not:A-Brand";v="99", "Microsoft Edge";v="145", "Chromium";v="145"
+Sec-Ch-Ua-Mobile: ?0
+Origin: http://127.0.0.1:8080
+Sec-Fetch-Site: same-site
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Referer: http://127.0.0.1:8080/
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
+
+
+Body: b''
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  25% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#####-------------------]  22% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  26% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#####-------------------]  22% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  27% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#####-------------------]  23% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  27% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#####-------------------]  24% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  28% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [#####-------------------]  24% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  28% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [######------------------]  25% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  29% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [######------------------]  25% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [######------------------]  29% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [######------------------]  26% 正在解密 第一医院 的原始数据
+[statistics-job c5c44e81dcfb47f49897d99b7d7dc965] [#-----------------------]   5% 正在解密 第一医院 的原始数据
+[statistics-job 6aba8b81b4474225bd4d1206f1296902] [#######-----------------]  30% 正在解密 第一医院 的原始数据
+[statistics-job 57bc07a577004ed9a959ea35caa2440e] [######------------------]  27% 正在解密 第一医院 的原始数据
+[statistics-job c5c44e81dcfb47f49897d99b7d7dc965] [#-----------------------]   6% 正在解密 第一医院 的原始数据

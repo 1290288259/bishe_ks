@@ -82,7 +82,7 @@ class Doctor(db.Model):
             'user_id': self.user_id,
             'username': self.user.username if self.user else None,
             'hospital_id': self.hospital_id,
-            'hospital_name': self.hospital.name if self.hospital else None,
+            'hospital_name': Hospital.query.get(self.hospital_id).name if Hospital.query.get(self.hospital_id) else None,
             'name': self.name,
             'department': self.department,
             'title': self.title,
@@ -163,4 +163,95 @@ class KeyPair(db.Model):
             # 私钥仅在特定授权下可见
             'created_at': self.created_at.strftime('%Y-%m-%d %H:%M:%S'),
             'is_active': self.is_active
+        }
+
+
+class HospitalComparisonStat(db.Model):
+    """
+    ??????????
+    ???????????????? BMI ????????????????????????
+    """
+    __tablename__ = 'hospital_comparison_stat'
+    id = db.Column(db.Integer, primary_key=True)
+    hospital_id = db.Column(db.Integer, unique=True, nullable=False)
+    record_count = db.Column(db.Integer, default=0)
+    doctor_count = db.Column(db.Integer, default=0)
+    avg_age = db.Column(db.Float)
+    avg_bmi = db.Column(db.Float)
+    age_encrypted_sum_payload = db.Column(db.Text)
+    bmi_encrypted_sum_payload = db.Column(db.Text)
+    calculated_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    def to_dict(self):
+        return {
+            'hospital_id': self.hospital_id,
+            'hospital_name': Hospital.query.get(self.hospital_id).name if Hospital.query.get(self.hospital_id) else None,
+            'record_count': self.record_count,
+            'doctor_count': self.doctor_count,
+            'avg_age': self.avg_age,
+            'avg_bmi': self.avg_bmi,
+            'age_encrypted_sum_payload': self.age_encrypted_sum_payload,
+            'bmi_encrypted_sum_payload': self.bmi_encrypted_sum_payload,
+            'calculated_at': self.calculated_at.strftime('%Y-%m-%d %H:%M:%S') if self.calculated_at else None,
+        }
+
+
+class MetricAverageStat(db.Model):
+    """
+    ???????????
+    ?????????????????????????????????????
+    """
+    __tablename__ = 'metric_average_stat'
+    id = db.Column(db.Integer, primary_key=True)
+    hospital_id = db.Column(db.Integer, nullable=False, index=True)
+    field_name = db.Column(db.String(50), nullable=False)
+    field_label = db.Column(db.String(100), nullable=False)
+    sample_count = db.Column(db.Integer, default=0)
+    plaintext_average = db.Column(db.Float)
+    homomorphic_average = db.Column(db.Float)
+    difference = db.Column(db.Float)
+    encrypted_sum_payload = db.Column(db.Text)
+    calculated_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    def to_dict(self):
+        return {
+            'hospital_id': self.hospital_id,
+            'field': self.field_name,
+            'label': self.field_label,
+            'count': self.sample_count,
+            'plaintext_average': self.plaintext_average,
+            'homomorphic_average': self.homomorphic_average,
+            'difference': self.difference,
+            'encrypted_sum_payload': self.encrypted_sum_payload,
+            'calculated_at': self.calculated_at.strftime('%Y-%m-%d %H:%M:%S') if self.calculated_at else None,
+        }
+
+
+class AgeMetricTrendStat(db.Model):
+    """
+    ????????????
+    ??????????????????????????????
+    """
+    __tablename__ = 'age_metric_trend_stat'
+    id = db.Column(db.Integer, primary_key=True)
+    hospital_id = db.Column(db.Integer, nullable=False, index=True)
+    field_name = db.Column(db.String(50), nullable=False)
+    field_label = db.Column(db.String(100), nullable=False)
+    bucket_label = db.Column(db.String(20), nullable=False)
+    sort_order = db.Column(db.Integer, nullable=False)
+    record_count = db.Column(db.Integer, default=0)
+    metric_average = db.Column(db.Float)
+    encrypted_sum_payload = db.Column(db.Text)
+    calculated_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    def to_dict(self):
+        return {
+            'hospital_id': self.hospital_id,
+            'field': self.field_name,
+            'label': self.field_label,
+            'bucket_label': self.bucket_label,
+            'count': self.record_count,
+            'metric_average': self.metric_average,
+            'encrypted_sum_payload': self.encrypted_sum_payload,
+            'calculated_at': self.calculated_at.strftime('%Y-%m-%d %H:%M:%S') if self.calculated_at else None,
         }
