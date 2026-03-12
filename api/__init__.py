@@ -1,5 +1,6 @@
 from flask import Blueprint
 from .auth import auth_bp
+from .analysis import analysis_bp
 from .data import data_bp
 from .user import user_bp
 from .statistics import statistics_bp
@@ -14,6 +15,9 @@ api_bp.register_blueprint(auth_bp, url_prefix='/auth')
 
 # 数据管理接口: /api/data/...
 api_bp.register_blueprint(data_bp, url_prefix='/data')
+
+# 数据分析接口: /api/analysis/...
+api_bp.register_blueprint(analysis_bp, url_prefix='/analysis')
 
 # 用户管理接口: /api/admin/... 和 /api/hospital/...
 # user_bp 内部定义了 /admin 和 /hospital 前缀

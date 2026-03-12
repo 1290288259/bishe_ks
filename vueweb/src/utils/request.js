@@ -48,6 +48,14 @@ service.interceptors.response.use(
   },
   error => {
     console.log('err' + error) // for debug
+
+    if (error.code === 'ERR_CANCELED' || error.name === 'CanceledError') {
+      return Promise.reject(error)
+    }
+
+    if (error.config?.silentError) {
+      return Promise.reject(error)
+    }
     
     if (error.response) {
       const status = error.response.status

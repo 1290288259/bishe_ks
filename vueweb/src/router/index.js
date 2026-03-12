@@ -64,6 +64,18 @@ const routes = [
         meta: { role: ['admin', 'hospital'], title: '数据统计' }
       },
       {
+        path: 'analysis',
+        name: 'Analysis',
+        component: () => import('../views/Analysis.vue'),
+        meta: { role: ['admin', 'doctor'], title: '数据分析' }
+      },
+      {
+        path: 'analysis/report',
+        name: 'AnalysisReport',
+        component: () => import('../views/AnalysisReport.vue'),
+        meta: { role: ['admin', 'doctor'], title: '分析报告' }
+      },
+      {
         path: 'doctor/upload',
         name: 'DoctorUpload',
         component: () => import('../views/doctor/DataUpload.vue'),
