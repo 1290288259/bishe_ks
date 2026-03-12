@@ -6,6 +6,20 @@ from service.Paillier import paillier_service
 
 auth_bp = Blueprint('auth', __name__)
 
+@auth_bp.route('/hospitals', methods=['GET'])
+def get_register_hospitals():
+    """
+    获取注册页可选医院列表。
+    """
+    hospitals = Hospital.query.order_by(Hospital.id.asc()).all()
+    return jsonify([
+        {
+            'hospital_id': hospital.id,
+            'name': hospital.name
+        }
+        for hospital in hospitals
+    ]), 200
+
 @auth_bp.route('/register', methods=['POST'])
 def register():
     """
@@ -66,6 +80,10 @@ def register():
             # 创建医生信息
             if not data.get('hospital_id'):
                 raise ValueError("Doctor must belong to a hospital")
+
+            hospital = Hospital.query.get(data.get('hospital_id'))
+            if not hospital:
+                raise ValueError("Hospital not found")
                 
             new_doctor = Doctor(
                 user_id=new_user.id,
@@ -84,6 +102,9 @@ def register():
         db.session.commit()
         return jsonify({'message': 'User created successfully', 'user': new_user.to_dict()}), 201
         
+    except ValueError as e:
+        db.session.rollback()
+        return jsonify({'error': str(e)}), 400
     except Exception as e:
         db.session.rollback()
         return jsonify({'error': str(e)}), 500

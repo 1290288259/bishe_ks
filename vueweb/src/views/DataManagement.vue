@@ -1,17 +1,18 @@
-
 <template>
   <div class="data-management">
     <div class="header-actions">
-      <h2>医疗数据管理</h2>
+      <div>
+        <h2>医疗数据管理</h2>
+        <p class="page-subtitle">Medical Data Management</p>
+      </div>
       <div class="filters">
-        <!-- 管理员可见：医院筛选 -->
-        <el-select 
-          v-if="userRole === 'admin'" 
-          v-model="filters.hospital_id" 
-          placeholder="筛选医院" 
-          clearable 
+        <el-select
+          v-if="userRole === 'admin'"
+          v-model="filters.hospital_id"
+          placeholder="筛选医院 (Hospital)"
+          clearable
+          style="width: 220px; margin-right: 10px;"
           @change="fetchData"
-          style="width: 200px; margin-right: 10px;"
         >
           <el-option
             v-for="item in hospitals"
@@ -21,43 +22,52 @@
           />
         </el-select>
         <el-button type="primary" @click="openDialog('add')">
-          <el-icon><Plus /></el-icon> 新增数据
+          <el-icon><Plus /></el-icon>
+          新增数据
         </el-button>
         <el-button @click="fetchData">
-          <el-icon><Refresh /></el-icon> 刷新
+          <el-icon><Refresh /></el-icon>
+          刷新
         </el-button>
       </div>
     </div>
 
-    <el-table :data="tableData" v-loading="loading" border stripe style="width: 100%; margin-top: 20px;">
-      <el-table-column prop="id" label="ID" width="80" />
-      
-      <!-- 管理员可见：所属医院 -->
-      <el-table-column 
-        v-if="userRole === 'admin'" 
-        prop="hospital_name" 
-        label="所属医院" 
-        width="150" 
+    <el-table
+      :data="tableData"
+      v-loading="loading"
+      border
+      stripe
+      style="width: 100%; margin-top: 20px;"
+    >
+      <el-table-column prop="id" label="ID" width="110" />
+
+      <el-table-column
+        v-if="userRole === 'admin'"
+        prop="hospital_name"
+        label="所属医院 (Hospital)"
+        min-width="160"
       />
-      
-      <el-table-column prop="doctor_name" label="上传医生" width="120" />
-      
-      <!-- 敏感字段展示 (加密状态) -->
-      <el-table-column label="年龄 (密文)" min-width="120">
+
+      <el-table-column prop="doctor_name" label="上传医生 (Doctor)" min-width="150" />
+      <el-table-column prop="key_id" label="密钥ID (Key ID)" width="130" />
+
+      <el-table-column
+        v-for="field in tableFieldDefinitions"
+        :key="field.key"
+        :label="field.label"
+        min-width="170"
+        show-overflow-tooltip
+      >
         <template #default="scope">
-          <span class="encrypted-text">{{ scope.row.age ? 'Encrypted...' : '-' }}</span>
-        </template>
-      </el-table-column>
-      
-      <el-table-column label="健康指标 (密文)" min-width="150">
-        <template #default="scope">
-          <span class="encrypted-text">{{ scope.row.BMI ? 'Encrypted...' : '-' }}</span>
+          <span class="encrypted-text">
+            {{ scope.row[field.key] ? '已加密 / Encrypted' : '-' }}
+          </span>
         </template>
       </el-table-column>
 
-      <el-table-column prop="created_at" label="创建时间" width="180" />
+      <el-table-column prop="created_at" label="创建时间 (Created At)" width="180" />
 
-      <el-table-column label="操作" width="250" fixed="right">
+      <el-table-column label="操作 (Actions)" width="260" fixed="right">
         <template #default="scope">
           <el-button size="small" type="success" @click="handleDecrypt(scope.row)">
             解密查看
@@ -82,16 +92,17 @@
       />
     </div>
 
-    <!-- 新增/编辑对话框 -->
     <el-dialog
       v-model="dialogVisible"
-      :title="dialogType === 'add' ? '新增数据' : '编辑数据'"
-      width="600px"
+      :title="dialogType === 'add' ? '新增数据 / Add Data' : '编辑数据 / Edit Data'"
+      width="980px"
     >
-      <el-form :model="form" label-width="100px">
-        <!-- 管理员新增时需选择医院 -->
-        <el-form-item label="所属医院" v-if="userRole === 'admin' && dialogType === 'add'">
-          <el-select v-model="form.hospital_id" placeholder="请选择医院">
+      <el-form :model="form" label-width="210px">
+        <el-form-item
+          v-if="userRole === 'admin' && dialogType === 'add'"
+          label="所属医院 (Hospital)"
+        >
+          <el-select v-model="form.hospital_id" placeholder="请选择医院 (Please select hospital)">
             <el-option
               v-for="item in hospitals"
               :key="item.hospital_id"
@@ -101,76 +112,60 @@
           </el-select>
         </el-form-item>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="年龄">
-              <el-input v-model="form.age" type="number" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="性别 (0/1)">
-              <el-input v-model="form.sex" type="number" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="BMI">
-              <el-input v-model="form.BMI" type="number" step="0.1" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="血糖">
-              <el-input v-model="form.glucose" type="number" step="0.1" />
+        <el-row :gutter="20">
+          <el-col v-for="field in allFieldDefinitions" :key="field.key" :span="12">
+            <el-form-item :label="field.label">
+              <el-input
+                v-model="form[field.key]"
+                type="number"
+                :step="field.step"
+                :placeholder="field.placeholder"
+              />
             </el-form-item>
           </el-col>
         </el-row>
 
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="胆固醇">
-              <el-input v-model="form.cholesterol" type="number" step="0.1" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="甘油三酯">
-              <el-input v-model="form.triglyceride" type="number" step="0.1" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <!-- 其他字段可按需添加 -->
-        <div class="form-tip">注意：所有数据将在后端自动加密存储，数据库中不保存明文。</div>
+        <div class="form-tip">
+          注意：所有字段都会在后端自动加密后写入数据库，数据库中不保存明文。
+          <br>
+          Note: All fields will be encrypted on the backend before storage.
+        </div>
       </el-form>
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="dialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="handleSubmit" :loading="submitting">
+          <el-button type="primary" :loading="submitting" @click="handleSubmit">
             确定
           </el-button>
         </span>
       </template>
     </el-dialog>
 
-    <!-- 解密结果对话框 -->
     <el-dialog
       v-model="decryptDialogVisible"
-      title="解密数据详情"
-      width="500px"
+      title="解密数据详情 / Decrypted Data Detail"
+      width="980px"
     >
       <div v-if="decryptedData" class="decrypted-content">
         <el-descriptions :column="2" border>
-          <el-descriptions-item label="ID">{{ decryptedData.id }}</el-descriptions-item>
-          <el-descriptions-item label="年龄">{{ decryptedData.decrypted_data.age }}</el-descriptions-item>
-          <el-descriptions-item label="性别">{{ decryptedData.decrypted_data.sex }}</el-descriptions-item>
-          <el-descriptions-item label="BMI">{{ decryptedData.decrypted_data.BMI }}</el-descriptions-item>
-          <el-descriptions-item label="血糖">{{ decryptedData.decrypted_data.glucose }}</el-descriptions-item>
-          <el-descriptions-item label="胆固醇">{{ decryptedData.decrypted_data.cholesterol }}</el-descriptions-item>
-          <el-descriptions-item label="甘油三酯">{{ decryptedData.decrypted_data.triglyceride }}</el-descriptions-item>
-          <!-- 其他字段 -->
+          <el-descriptions-item label="ID">
+            {{ decryptedData.id }}
+          </el-descriptions-item>
+          <el-descriptions-item label="密钥ID (Key ID)">
+            {{ decryptedData.key_id }}
+          </el-descriptions-item>
+          <el-descriptions-item
+            v-for="field in allFieldDefinitions"
+            :key="field.key"
+            :label="field.label"
+          >
+            {{ decryptedData.decrypted_data?.[field.key] ?? '-' }}
+          </el-descriptions-item>
         </el-descriptions>
+
         <div class="security-warning">
-          <el-icon><Warning /></el-icon> 此为解密后的明文数据，请注意隐私保护。
+          <el-icon><Warning /></el-icon>
+          此处展示的是解密后的明文数据，请注意隐私保护。Plaintext is visible here.
         </div>
       </div>
     </el-dialog>
@@ -178,18 +173,119 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, reactive } from 'vue'
-import request from '../utils/request'
-import { useUserStore } from '../store/user'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Refresh, Warning } from '@element-plus/icons-vue'
+
+import { useUserStore } from '../store/user'
+import request from '../utils/request'
+
+const allFieldDefinitions = [
+  {
+    key: 'cirrhosis',
+    label: '肝硬化标记（Cirrhosis）',
+    placeholder: '请输入肝硬化标记',
+    step: '0.1'
+  },
+  {
+    key: 'age',
+    label: '年龄（Age）',
+    placeholder: '请输入年龄',
+    step: '1'
+  },
+  {
+    key: 'sex',
+    label: '性别编码（Sex, 1/2）',
+    placeholder: '请输入性别编码 1/2',
+    step: '1'
+  },
+  {
+    key: 'cholesterol',
+    label: '胆固醇（Cholesterol）',
+    placeholder: '请输入胆固醇',
+    step: '0.1'
+  },
+  {
+    key: 'triglyceride',
+    label: '甘油三酯（Triglyceride）',
+    placeholder: '请输入甘油三酯',
+    step: '0.1'
+  },
+  {
+    key: 'HDL',
+    label: '高密度脂蛋白（HDL）',
+    placeholder: '请输入 HDL',
+    step: '0.1'
+  },
+  {
+    key: 'LDL',
+    label: '低密度脂蛋白（LDL）',
+    placeholder: '请输入 LDL',
+    step: '0.1'
+  },
+  {
+    key: 'PathDiagNum',
+    label: '病理诊断编号（PathDiagNum）',
+    placeholder: '请输入病理诊断编号',
+    step: '1'
+  },
+  {
+    key: 'BMI',
+    label: '体质指数（BMI）',
+    placeholder: '请输入 BMI',
+    step: '0.1'
+  },
+  {
+    key: 'ALT',
+    label: '谷丙转氨酶（ALT）',
+    placeholder: '请输入 ALT',
+    step: '0.1'
+  },
+  {
+    key: 'AST',
+    label: '谷草转氨酶（AST）',
+    placeholder: '请输入 AST',
+    step: '0.1'
+  },
+  {
+    key: 'glucose',
+    label: '血糖（Glucose）',
+    placeholder: '请输入血糖',
+    step: '0.1'
+  }
+]
+
+const tableFieldDefinitions = allFieldDefinitions
+
+const createEmptyForm = () => {
+  const emptyForm = {
+    id: null,
+    hospital_id: null
+  }
+
+  allFieldDefinitions.forEach(field => {
+    emptyForm[field.key] = ''
+  })
+
+  return emptyForm
+}
+
+const resetForm = () => {
+  Object.assign(form, createEmptyForm())
+}
 
 const userStore = useUserStore()
 const userRole = computed(() => userStore.userRole)
 
 const loading = ref(false)
+const submitting = ref(false)
 const tableData = ref([])
 const hospitals = ref([])
+const dialogVisible = ref(false)
+const dialogType = ref('add')
+const decryptDialogVisible = ref(false)
+const decryptedData = ref(null)
+
 const pagination = reactive({
   page: 1,
   per_page: 10,
@@ -200,26 +296,8 @@ const filters = reactive({
   hospital_id: ''
 })
 
-// Dialogs
-const dialogVisible = ref(false)
-const dialogType = ref('add') // 'add' or 'edit'
-const submitting = ref(false)
-const form = reactive({
-  id: null,
-  hospital_id: null,
-  age: '',
-  sex: '',
-  BMI: '',
-  glucose: '',
-  cholesterol: '',
-  triglyceride: ''
-  // ... add other fields
-})
+const form = reactive(createEmptyForm())
 
-const decryptDialogVisible = ref(false)
-const decryptedData = ref(null)
-
-// Methods
 const fetchData = async () => {
   loading.value = true
   try {
@@ -229,8 +307,8 @@ const fetchData = async () => {
       hospital_id: filters.hospital_id || undefined
     }
     const res = await request.get('/data', { params })
-    tableData.value = res.data
-    pagination.total = res.total
+    tableData.value = res.data || []
+    pagination.total = res.total || 0
   } catch (error) {
     console.error('Fetch data error:', error)
   } finally {
@@ -239,44 +317,27 @@ const fetchData = async () => {
 }
 
 const fetchHospitals = async () => {
-  if (userRole.value === 'admin') {
-    try {
-      const res = await request.get('/admin/hospitals')
-      hospitals.value = res
-    } catch (error) {
-      console.error(error)
-    }
+  if (userRole.value !== 'admin') {
+    return
+  }
+
+  try {
+    const res = await request.get('/admin/hospitals')
+    hospitals.value = res || []
+  } catch (error) {
+    console.error('Fetch hospitals error:', error)
   }
 }
 
 const openDialog = (type, row = null) => {
   dialogType.value = type
   dialogVisible.value = true
+  resetForm()
+
   if (type === 'edit' && row) {
-    // Note: We cannot pre-fill encrypted data. 
-    // Usually editing encrypted data implies overwriting it or decrypting first.
-    // Here we assume overwriting specific fields or just showing empty forms to update.
-    // Or we could decrypt first if user has permission.
-    // For simplicity, we just set ID and let user input new values to overwrite.
     form.id = row.id
     form.hospital_id = row.group_id
-    form.age = ''
-    form.sex = ''
-    form.BMI = ''
-    form.glucose = ''
-    form.cholesterol = ''
-    form.triglyceride = ''
-    ElMessage.info('编辑模式：请输入新值以覆盖原有加密数据，留空则不修改。')
-  } else {
-    // Reset form
-    form.id = null
-    form.hospital_id = null
-    form.age = ''
-    form.sex = ''
-    form.BMI = ''
-    form.glucose = ''
-    form.cholesterol = ''
-    form.triglyceride = ''
+    ElMessage.info('编辑模式下，填写的字段会覆盖原密文，未填写字段保持不变。')
   }
 }
 
@@ -284,7 +345,7 @@ const handleSubmit = async () => {
   submitting.value = true
   try {
     const payload = { ...form }
-    // Remove empty strings to avoid overwriting with empty/null if editing
+
     Object.keys(payload).forEach(key => {
       if (payload[key] === '' || payload[key] === null) {
         delete payload[key]
@@ -293,22 +354,24 @@ const handleSubmit = async () => {
 
     if (dialogType.value === 'add') {
       await request.post('/data', payload)
-      ElMessage.success('添加成功')
+      ElMessage.success('新增成功')
     } else {
       await request.put(`/data/${form.id}`, payload)
       ElMessage.success('更新成功')
     }
+
     dialogVisible.value = false
+    resetForm()
     fetchData()
   } catch (error) {
-    console.error(error)
+    console.error('Submit data error:', error)
   } finally {
     submitting.value = false
   }
 }
 
-const handleDelete = (row) => {
-  ElMessageBox.confirm('确定要删除这条数据吗?', '警告', {
+const handleDelete = row => {
+  ElMessageBox.confirm('确定要删除这条数据吗？删除后不可恢复。', '警告', {
     type: 'warning'
   }).then(async () => {
     try {
@@ -316,18 +379,18 @@ const handleDelete = (row) => {
       ElMessage.success('删除成功')
       fetchData()
     } catch (error) {
-      console.error(error)
+      console.error('Delete data error:', error)
     }
   })
 }
 
-const handleDecrypt = async (row) => {
+const handleDecrypt = async row => {
   try {
     const res = await request.post('/data/decrypt', { data_id: row.id })
     decryptedData.value = res
     decryptDialogVisible.value = true
   } catch (error) {
-    console.error(error)
+    console.error('Decrypt data error:', error)
     ElMessage.error('解密失败或无权限')
   }
 }
@@ -344,27 +407,45 @@ onMounted(() => {
   padding: 20px;
   border-radius: 4px;
 }
+
 .header-actions {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.page-subtitle {
+  margin: 6px 0 0;
+  color: #909399;
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
   align-items: center;
 }
+
 .encrypted-text {
-  color: #909399;
+  color: #606266;
   font-style: italic;
   background: #f4f4f5;
-  padding: 2px 5px;
+  padding: 2px 8px;
   border-radius: 3px;
   font-size: 12px;
 }
+
 .form-tip {
-  margin-top: 10px;
+  margin-top: 8px;
   color: #e6a23c;
   font-size: 12px;
+  line-height: 1.8;
 }
+
 .decrypted-content {
   padding: 10px;
 }
+
 .security-warning {
   margin-top: 15px;
   color: #f56c6c;
@@ -373,6 +454,7 @@ onMounted(() => {
   align-items: center;
   gap: 5px;
 }
+
 .pagination-container {
   margin-top: 20px;
   display: flex;
