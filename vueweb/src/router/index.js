@@ -70,6 +70,12 @@ const routes = [
         meta: { role: ['admin', 'doctor'], title: '数据分析' }
       },
       {
+        path: 'test',
+        name: 'SystemTest',
+        component: () => import('../views/Test.vue'),
+        meta: { role: 'admin', title: '系统测试' }
+      },
+      {
         path: 'analysis/report',
         name: 'AnalysisReport',
         component: () => import('../views/AnalysisReport.vue'),

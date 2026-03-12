@@ -36,13 +36,24 @@
             </el-card>
           </el-col>
         </el-row>
+        <el-row :gutter="20" class="entry-row">
+          <el-col :span="8">
+            <el-card shadow="hover" class="entry-card" @click="$router.push('/test')">
+              <div class="entry-content">
+                <el-icon :size="40"><Operation /></el-icon>
+                <h3>系统测试</h3>
+                <p>执行加解密、密文求和、密文求平均与隐私求交测试。</p>
+              </div>
+            </el-card>
+          </el-col>
+        </el-row>
       </div>
     </el-card>
   </div>
 </template>
 
 <script setup>
-import { DataLine, Key, User } from '@element-plus/icons-vue'
+import { DataLine, Key, Operation, User } from '@element-plus/icons-vue'
 </script>
 
 <style scoped>
@@ -62,6 +73,10 @@ import { DataLine, Key, User } from '@element-plus/icons-vue'
 
 .entry-content {
   text-align: center;
+}
+
+.entry-row {
+  margin-top: 20px;
 }
 
 .disabled-card {
