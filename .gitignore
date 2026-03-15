@@ -12,6 +12,15 @@ dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+frontend-dev.log
+vue_stdout.log
+vue_stderr.log
+frontend.out.log
+frontend.err.log
+backend.out.log
+backend.err.log
+flask_stdout.log
+flask_stderr.log
 
 # IDE
 .idea/

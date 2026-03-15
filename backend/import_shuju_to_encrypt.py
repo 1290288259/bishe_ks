@@ -3,9 +3,9 @@ from decimal import Decimal
 
 from sqlalchemy import text
 
-from app import app
-from models import db, EncryptedData, Hospital, KeyPair
-from service.Paillier import paillier_service
+from backend.app import app
+from backend.models import db, EncryptedData, Hospital, KeyPair
+from backend.service.Paillier import paillier_service
 
 ENCRYPTED_FIELDS = [
     'cirrhosis',

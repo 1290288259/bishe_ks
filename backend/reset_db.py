@@ -1,5 +1,5 @@
-from app import app, db
-from models import User, Hospital, Doctor, EncryptedData, KeyPair
+from backend.app import app, db
+from backend.models import User, Hospital, Doctor, EncryptedData, KeyPair
 
 with app.app_context():
     # 删除所有表

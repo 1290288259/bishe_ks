@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 import pymysql
 from dotenv import load_dotenv
@@ -12,7 +13,8 @@ def ensure_column(cursor, table_name, column_name, column_definition):
     else:
         print(f"'{table_name}.{column_name}' column already exists.")
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 DB_HOST = os.getenv('DB_HOST', 'localhost')
 DB_USER = os.getenv('DB_USER', 'root')

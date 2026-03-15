@@ -5,9 +5,9 @@ from flask import Flask
 from flask_jwt_extended import JWTManager, create_access_token
 from werkzeug.security import generate_password_hash
 
-from api.data import data_bp
-from models import db, Doctor, EncryptedData, Hospital, KeyPair, User
-from service.Paillier import paillier_service
+from backend.api.data import data_bp
+from backend.models import db, Doctor, EncryptedData, Hospital, KeyPair, User
+from backend.service.Paillier import paillier_service
 
 
 def _utcnow():

@@ -57,7 +57,8 @@
 
 ```
 /
-├── vueweb/             # 前端 Vue 项目目录
+├── frontend/           # 前端 Vue 项目目录
+├── backend/            # 后端 Flask 项目目录
 ├── api/                # 后端 API 接口逻辑
 │   ├── auth.py         # 用户认证接口
 │   ├── data.py         # 数据管理接口

@@ -6,8 +6,8 @@ import uuid
 from flask import Blueprint, current_app, jsonify, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 
-from api.data import _decrypt_record_with_key_pair, _resolve_record_key_pair
-from models import (
+from backend.api.data import _decrypt_record_with_key_pair, _resolve_record_key_pair
+from backend.models import (
     AgeMetricTrendStat,
     Doctor,
     EncryptedData,
@@ -17,7 +17,7 @@ from models import (
     User,
     db,
 )
-from service.Paillier import paillier_service
+from backend.service.Paillier import paillier_service
 
 statistics_bp = Blueprint('statistics', __name__)
 

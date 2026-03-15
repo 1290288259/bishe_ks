@@ -1,3 +1,4 @@
+from pathlib import Path
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
@@ -7,7 +8,8 @@ import os
 import pymysql
 
 # 加载环境变量
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 # 初始化 Flask 应用
 app = Flask(__name__)
@@ -47,7 +49,7 @@ def missing_token_callback(error):
     return jsonify({"error": "Request does not contain an access token", "details": error}), 401
 
 # 绑定数据库
-from models import db
+from backend.models import db
 db.init_app(app)
 
 @app.before_request
@@ -57,7 +59,7 @@ def log_request_info():
         print(f"Body: {request.get_data()}")
 
 # 注册蓝图
-from api import api_bp
+from backend.api import api_bp
 app.register_blueprint(api_bp, url_prefix='/api')
 
 @app.route('/')

@@ -5,9 +5,9 @@ import uuid
 from flask import Blueprint, current_app, jsonify, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 
-from api.data import ENCRYPTED_FIELDS, _resolve_record_key_pair
-from models import Doctor, EncryptedData, Hospital, User, db
-from service.Paillier import paillier_service
+from backend.api.data import ENCRYPTED_FIELDS, _resolve_record_key_pair
+from backend.models import Doctor, EncryptedData, Hospital, User, db
+from backend.service.Paillier import paillier_service
 
 analysis_bp = Blueprint('analysis', __name__)
 

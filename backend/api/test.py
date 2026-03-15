@@ -4,8 +4,8 @@ import random
 from flask import Blueprint, jsonify
 from flask_jwt_extended import get_jwt_identity, jwt_required
 
-from models import User
-from service.Paillier import paillier_service
+from backend.models import User
+from backend.service.Paillier import paillier_service
 
 test_bp = Blueprint('test', __name__)
 

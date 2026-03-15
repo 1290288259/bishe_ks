@@ -1,8 +1,8 @@
 from flask import Blueprint, jsonify, request
 from werkzeug.security import generate_password_hash
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from models import db, User, Hospital, Doctor, KeyPair
-from service.Paillier import paillier_service
+from backend.models import db, User, Hospital, Doctor, KeyPair
+from backend.service.Paillier import paillier_service
 
 user_bp = Blueprint('user', __name__)
 
