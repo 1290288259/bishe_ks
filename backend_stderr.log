@@ -24,3 +24,15 @@ E:\◊¿√Ê\zuoye\√‹¬Î—ßøŒ…Ë\src\venv\Lib\site-packages\jwt\api_jwt.py:371: Insecure
 127.0.0.1 - - [12/Mar/2026 16:17:56] "GET /api/test/cases HTTP/1.1" 200 -
 127.0.0.1 - - [12/Mar/2026 16:18:02] "OPTIONS /api/test/run HTTP/1.1" 200 -
 127.0.0.1 - - [12/Mar/2026 16:18:02] "POST /api/test/run HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:32] "OPTIONS /api/analysis/overview HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:32] "GET /api/analysis/overview HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:34] "OPTIONS /api/statistics/overview?trend_field=BMI HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:34] "GET /api/statistics/overview?trend_field=BMI HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:35] "OPTIONS /api/data?page=1&per_page=10 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:35] "OPTIONS /api/admin/hospitals HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:35] "GET /api/data?page=1&per_page=10 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:35] "GET /api/admin/hospitals HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:36] "OPTIONS /api/admin/doctors HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:36] "GET /api/admin/hospitals HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:36] "GET /api/admin/doctors HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 16:19:36] "GET /api/admin/hospitals HTTP/1.1" 200 -
